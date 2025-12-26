@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тренды Steam</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>ТОП-5 игр по росту популярности</h1>
+
+    <table>
+        <tr>
+            <th>Игра</th>
+            <th>Жанр</th>
+            <th>Ранг неделю назад</th>
+            <th>Текущий ранг</th>
+            <th>Тренд</th>
+        </tr>
+
+        {% for game in games %}
+        <tr>
+            <td>{{ game[0] }}</td>
+            <td>{{ game[1] }}</td>
+            <td>{{ game[2] }}</td>
+            <td>{{ game[3] }}</td>
+            <td class="trend">+{{ game[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <h2>График динамики рангов</h2>
+    <div class="chart">
+    <img src="{{ url_for('static', filename='trends.png') }}" alt="График трендов">
+    </div>
+</div>
+</body>
+</html>
